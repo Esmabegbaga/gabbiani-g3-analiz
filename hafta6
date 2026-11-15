@@ -1,0 +1,62 @@
+# Lab 6: Yedekleme/Geri Yükleme, Olay Müdahale, Değişiklik Yönetimi
+
+> Herkese açık bilgilere dayalı referans çalışma.
+
+## Yedekleme ve geri yükleme
+
+| Yedeklenecek | Sıklık | Saklama yeri | Not |
+|---|---|---|---|
+| CNC / PLC programı ve parametreler | Her değişiklikte | Ağdan ayrı, çevrimdışı kopya | Güvenlik parametreleri dahil |
+| Makine konfigürasyonu / kalibrasyon | Her değişiklikte | Çevrimdışı kopya | |
+| HMI / PC imajı | Dönemsel | Ağdan ayrı | |
+| Kesim planı dosyaları | Günlük | Dosya sunucusu | |
+
+**Kural:** En az bir yedek çevrimdışı olmalı. **Geri yükleme testi:** Yılda en az bir kez yedekten dönüş denenir, süre ölçülür.
+
+## Olay müdahale planı
+
+| Aşama | Yapılacak |
+|---|---|
+| 1. Tespit | Anormal davranış (beklenmedik hareket, kilitlenme, yetkisiz erişim) bildirilir |
+| 2. Güvenliğe alma | Önce insan güvenliği: makine güvenli duruma alınır, gerekirse acil stop |
+| 3. Sınırlama | Makine ağdan ayrılır, uzaktan erişim kapatılır |
+| 4. Analiz | Log ve yedekler incelenir, etkilenen varlıklar belirlenir |
+| 5. Kurtarma | Temiz yedekten geri yükleme, doğrulama testi |
+| 6. Bildirim | İlgili kişiler, üretici ve gerekirse yetkililer bilgilendirilir |
+| 7. Ders çıkarma | Rapor yazılır, riskler (Lab 3) güncellenir |
+
+| Rol | Sorumluluk |
+|---|---|
+| Operatör | Fark eder, bildirir, güvenli duruma alır |
+| Bakım / mühendis | Teknik inceleme ve kurtarma |
+| Yönetici | Karar ve iletişim |
+| Üretici servis | Teknik destek (onaylı erişimle) |
+
+## Değişiklik yönetimi
+
+| Adım | Açıklama |
+|---|---|
+| Talep | Değişiklik gerekçesiyle yazılı istenir (parametre, yazılım, ağ, kullanıcı) |
+| Risk değerlendirmesi | Güvenliğe ve siber riske etkisi değerlendirilir |
+| Onay | Yetkili kişi onaylar |
+| Test | Mümkünse test ortamı veya planlı duruşta denenir |
+| Uygulama | Yedek alındıktan sonra uygulanır |
+| Doğrulama | Güvenlik fonksiyonları ve temel çalışma kontrol edilir |
+| Kayıt | Kim, ne, ne zaman, neden yazılır |
+| Geri dönüş | Başarısızlıkta eski sürüme dönüş planı hazır |
+
+## Savunmasız durum ve hedef durum
+
+| Savunmasız durum | Hedef durum |
+|---|---|
+| Yedek yok veya aynı ağda | Çevrimdışı, test edilmiş yedek |
+| Olayda ne yapılacağı belirsiz | Yazılı, rol atanmış müdahale planı |
+| Değişiklikler kayıtsız | Onaylı, kayıtlı, geri alınabilir değişiklik |
+
+## Doğrulama / Test
+- [ ] Yedekten geri yükleme denendi, süre ve sonuç kaydedildi.
+- [ ] En az bir yedeğin çevrimdışı olduğu doğrulandı.
+- [ ] Olay senaryosu (fidye yazılımı) masa başı tatbikatla geçildi.
+- [ ] Bir parametre değişikliği, değişiklik yönetimi adımlarıyla örnek olarak kayda alındı.
+
+**Hedef durum:** Olay olursa makine güvenli duruyor, temiz yedekle belirlenen sürede geri dönülüyor.
