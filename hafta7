@@ -1,0 +1,48 @@
+# Lab 7: Bütünleşik Doğrulama ve Özet
+
+> Herkese açık bilgilere dayalı referans çalışma. Bu çalışma makine üzerinde yapılmış bir test değildir, belgelenmiş bir güvenlik tasarımıdır ve saha doğrulaması gerektirir.
+
+## İzlenebilirlik matrisi
+
+| Risk | Önlem | Lab | Doğrulama | Durum |
+|---|---|---|---|---|
+| R-01 Uzaktan erişim ele geçirme | MFA, jump host, onaylı oturum | Lab 4 | MFA'sız giriş reddi testi | Belgelendi, saha doğrulaması bekliyor |
+| R-02 Zararlı dosya girişi | Medya kısıtı, tarama istasyonu | Lab 2 | USB portu kontrolü | Belgelendi, saha doğrulaması bekliyor |
+| R-03 Parametre değiştirme | Rol matrisi, değişiklik kaydı | Lab 4, 6 | Operatör yetki testi | Belgelendi, saha doğrulaması bekliyor |
+| R-04 Güvenlik atlatma | Bağımsız güvenlik devresi | Lab 1 | Ağ kesilme senaryosu | Belgelendi, saha doğrulaması bekliyor |
+| R-05 Fidye yazılımı | Ağ ayrımı, yedek, müdahale planı | Lab 2, 6 | Geri yükleme testi | Belgelendi, saha doğrulaması bekliyor |
+| R-06 Bilinen zafiyet | Envanter, NVD/KEV takibi, yama süreci | Lab 5 | KEV sorgu kaydı | Kısmen (kayıtlar doldurulacak) |
+| R-07 Zayıf parola | Kişiye özel hesap, parola politikası | Lab 4 | Hesap denetimi | Belgelendi, saha doğrulaması bekliyor |
+| R-08 Yedek yokluğu | Çevrimdışı yedek | Lab 6 | Geri yükleme süresi ölçümü | Belgelendi, saha doğrulaması bekliyor |
+
+## Kabul kriterleri (hedef durum)
+- Hiçbir güvenlik fonksiyonu ağdan devre dışı bırakılamıyor.
+- Makine ağı ayrı, tüm dış erişim jump host'tan.
+- Uzaktan erişim onaylı, süreli, kayıtlı ve MFA'lı.
+- Bilinen KEV zafiyeti kalmadı.
+- Çevrimdışı yedek var ve geri yükleme denendi.
+- Olay müdahale planı rol atanmış durumda.
+
+## Açık maddeler (saha doğrulaması gerekenler)
+- Kontrolcü, HMI işletim sistemi ve sürücü modelleri
+- Güvenlik devresinin gerçek mimarisi
+- Üreticinin uzaktan servis yöntemi
+- SBOM ve yazılım sürümleri
+- Zafiyet kayıtlarının (V-01...) gerçek verilerle doldurulması
+
+## Üretici ve işletme için özet (tek sayfa)
+
+**Ne yaptık:** Gabbiani G3 için herkese açık bilgilerle bir OT siber emniyet referans dosyası hazırladık: güvenlik fonksiyonları, varlık ve ağ mimarisi, risk değerlendirmesi, erişim yönetimi, yazılım ve zafiyet yönetimi, süreklilik süreçleri.
+
+**Temel bulgular:** En yüksek riskler uzaktan servis erişimi ve dosya/USB girişi. En önemli önlemler ağ ayrımı, onaylı ve MFA'lı uzaktan erişim, bağımsız güvenlik devresi ve çevrimdışı yedek.
+
+**Üreticiden istenenler:** SBOM, yazılım sürüm listesi, uzaktan servis yöntemi bilgisi, güvenlik fonksiyonlarının ağdan bağımsızlık beyanı, yama ve zafiyet bildirim süreci.
+
+**Sınırlar:** Çalışma herkese açık bilgiye dayanır, makinede test yapılmamıştır. Sonuçlar saha doğrulamasıyla netleşecektir.
+
+## Doğrulama / Test
+- [ ] Her risk için en az bir önlem ve bir test eşleşti.
+- [ ] Açık maddeler listesi güncel.
+- [ ] Özet, çalışmanın sınırlarını açıkça belirtiyor.
+
+**Hedef durum:** Dosya, makine üreticisine ve işletmeye gösterilebilir, sınırları dürüstçe belirtilmiş bir güvenlik tasarımı.
