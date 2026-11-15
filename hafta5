@@ -1,0 +1,63 @@
+# Lab 5: Yazılım/Firmware Envanteri, SBOM, Zafiyet ve Yama Kayıtları
+
+> Herkese açık bilgilere dayalı referans çalışma. Bileşen adları ve sürümler saha doğrulaması gerektirir.
+
+## Yazılım / firmware envanteri
+
+| ID | Bileşen | Sürüm | Tür | Kaynak | Durum |
+|---|---|---|---|---|---|
+| S-01 | CNC / PLC firmware | Bilinmiyor | Firmware | Üretici | Doğrulanacak |
+| S-02 | HMI / operatör PC işletim sistemi | Bilinmiyor | OS | Üretici / satıcı | Doğrulanacak |
+| S-03 | Üretici makine yazılımı (SCM yazılım ailesi, G3'e özel olup olmadığı doğrulanacak) | Bilinmiyor | Uygulama | SCM | Doğrulanacak |
+| S-04 | Servo sürücü firmware'leri | Bilinmiyor | Firmware | Sürücü üreticisi | Doğrulanacak |
+| S-05 | Üçüncü taraf kütüphaneler / çalışma zamanı | Bilinmiyor | Bileşen | Üretici | SBOM'dan istenecek |
+
+## SBOM (yazılım malzeme listesi)
+
+**Biçim:** CycloneDX veya SPDX. Üreticiden istenecek alanlar:
+
+| Alan | Açıklama |
+|---|---|
+| Bileşen adı ve sürümü | Her yazılım parçası |
+| Tedarikçi | Bileşenin kaynağı |
+| Bağımlılıklar | Bileşenin kullandığı diğer bileşenler |
+| Lisans | Bileşen lisansı |
+| Hash | Bütünlük kontrolü için |
+| Zafiyet durumu | Bilinen CVE'ler |
+
+SBOM henüz yoksa envanterdeki bileşenlerle başlanır, üreticiden resmi SBOM talep edilir.
+
+## Zafiyet kayıtları
+
+**Yöntem:** Her bileşen için NVD'de CVE araması yapılır. Sonuçlar CISA KEV kataloğuyla karşılaştırılır. CISA ICS advisory'lerine de bakılır. CVSS puanı, makinedeki gerçek etkiyle birlikte yorumlanır.
+
+| Kayıt | Bileşen | CVE ID | CVSS | KEV'de mi | Makineye etkisi | Önlem | Durum |
+|---|---|---|---|---|---|---|---|
+| V-01 | (doldurulacak) | | | | | | |
+| V-02 | (doldurulacak) | | | | | | |
+
+**Öncelik:** KEV'de olanlar en önde, sonra yüksek CVSS ve uzaktan istismar edilebilirlik.
+
+## Yama / güncelleme kayıtları
+
+| Kayıt | Bileşen | Mevcut sürüm | Hedef sürüm | Üretici onayı | Test sonucu | Uygulama tarihi | Geri dönüş planı |
+|---|---|---|---|---|---|---|---|
+| P-01 | (doldurulacak) | | | | | | |
+
+**Kural:** OT'de yama doğrudan üretim makinesine uygulanmaz. Üretici onayı, test ortamı veya planlı duruş ve geri dönüş planı gerekir.
+
+## Savunmasız durum ve hedef durum
+
+| Savunmasız durum | Hedef durum |
+|---|---|
+| Hangi yazılım var bilinmiyor | Envanter ve SBOM var |
+| Zafiyetler takip edilmiyor | NVD ve KEV düzenli taranıyor |
+| Yama ad hoc | Onaylı, testli, kayıtlı yama süreci |
+
+## Doğrulama / Test
+- [ ] Her yazılım/firmware bileşeni envanterde.
+- [ ] Her bileşen için NVD ve KEV sorgusu yapıldı, tarih kaydedildi.
+- [ ] KEV'de çıkan kayıtlar için önlem atandı.
+- [ ] Yama uygulanan bileşenin sürümü, uygulama sonrası kontrol edildi.
+
+**Hedef durum:** Bilinen KEV zafiyeti kalmadı, yama süreci yazılı ve izlenebilir.
