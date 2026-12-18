@@ -1,0 +1,237 @@
+
+# Siber Güvenlik Ek Şartnamesi 
+
+**Konu:** Gabbiani G3 CNC panel ebatlama makinesi, OT siber güvenlik gereksinimleri
+**Durum:** Öneri taslağı, sürüm 0.1
+**Hazırlama yöntemi:** Kör analiz (yalnızca herkese açık bilgiler)
+
+---
+
+## 1. Amaç ve kapsam
+
+Bu ek şartname, Gabbiani G3 CNC panel ebatlama makinesinin (kontrol sistemi, operatör arayüzü, sürücüler, yazılım/firmware ve uzaktan servis bağlantıları dahil) siber güvenlik açısından sağlaması beklenen gereksinimleri tanımlar.
+
+**Amaç:** İnsan güvenliğini, üretim sürekliliğini ve makine bütünlüğünü siber tehditlere karşı korumak.
+
+**Kapsam dışı:** Makinenin mekanik tasarımı ve mekanik güvenlik gereksinimleri.
+
+**Dayanak çalışma:** Bu şartname, deponun Hafta 5-7 bölümündeki Lab 1-7 bulgularından türetilmiştir. Her gereksinimin ilgili lab ve risk kaydı (R-xx) ile bağlantısı vardır.
+
+## 2. Dayanaklar ve referanslar
+
+| Referans | Kullanım |
+|---|---|
+| IEC 62443-3-2 | Risk değerlendirmesi, zone ve conduit tasarımı |
+| IEC 62443-3-3 | Sistem düzeyinde güvenlik gereksinimleri (7 temel gereksinim alanı) |
+| IEC 62443-4-1 | Güvenli ürün geliştirme yaşam döngüsü (üretici süreçleri) |
+| IEC 62443-4-2 | Bileşen düzeyinde teknik güvenlik gereksinimleri |
+| IEC 62443-2-4 | Servis sağlayıcı (servis, bakım, uzaktan erişim) gereksinimleri |
+| ISO 13849-1 | Güvenlikle ilgili kontrol sistemi parçaları |
+| AB 2023/1230 Makine Yönetmeliği | 20 Ocak 2027'den itibaren uygulanır, kontrol sistemlerinin kötü amaçlı müdahaleye karşı korunmasını da içerir |
+| NVD, CISA KEV | Zafiyet ve CVSS kaynağı, sahada istismar edilen zafiyet kataloğu |
+| CycloneDX veya SPDX | SBOM biçimi |
+
+**Doğrulanacaklar:** Standartların güncel sürümleri, Türkiye'de uygulanacak makine mevzuatı karşılığı ve AB Siber Dayanıklılık Yasası'nın bu ürüne uygulanıp uygulanmadığı, şartname kullanılmadan önce teyit edilmelidir.
+
+## 3. Kör analiz sınırları ve varsayımlar
+
+- Makineye erişim yoktur. Kontrolcü markası, HMI işletim sistemi, haberleşme protokolleri, güvenlik devresi mimarisi ve yazılım sürümleri bilinmemektedir.
+- Bu şartname, bilinmeyenleri varsaymak yerine **üreticiden beyan ve kanıt isteyecek** şekilde yazılmıştır.
+- Gereksinimlerdeki sayısal parametreler (süre, sıklık) **önerilen değerlerdir**, taraflarca netleştirilir (bkz. Bölüm 6).
+- Bu belge bir test raporu değildir. Saha doğrulaması tamamlanmadan "uygundur" sonucu üretilmez.
+
+## 4. Tanımlar
+
+| Terim | Anlamı |
+|---|---|
+| Üretici | Makineyi tasarlayan ve üreten taraf |
+| İşletme | Makineyi kullanan taraf |
+| Servis sağlayıcı | Kurulum, bakım ve uzaktan destek veren taraf (üretici veya yetkili servis olabilir) |
+| OT | Fiziksel süreci yöneten sistemler |
+| SBOM | Yazılım malzeme listesi |
+| KEV | CISA'nın sahada istismar edilen zafiyet kataloğu |
+| FAT / SAT | Fabrika kabul testi / saha kabul testi |
+
+**Öncelik:** **Z** zorunlu, **Ö** önerilen.
+
+## 5. Gereksinimler
+
+### 5.1 Güvenlik fonksiyonları (Lab 1)
+
+| ID | Gereksinim | Doğrulama | Öncelik | Risk |
+|---|---|---|---|---|
+| L1-01 | Acil stop ve diğer güvenlik fonksiyonları, kontrol ağından ve yazılımdan bağımsız çalışmalı, yazılım veya ağ komutuyla devre dışı bırakılamamalıdır. | Tasarım belgesi, FAT'ta ağ kesilme ve komut denemesi | Z | R-04 |
+| L1-02 | Koruma kapağı kilit (interlock) ve benzeri güvenlik girişleri uzaktan atlatılamamalıdır (bypass yok). | Tasarım belgesi, FAT denemesi | Z | R-04 |
+| L1-03 | Kontrol ağı veya kontrolcü ile haberleşme kesildiğinde makine güvenli duruma geçmelidir. | FAT'ta haberleşme kesme testi | Z | R-04 |
+| L1-04 | Güvenlik parametreleri (limitler, aşırı yük eşikleri) yalnızca yetkili rol tarafından ve kayıt altında değiştirilebilmelidir. | Yetki testi, değişiklik logu | Z | R-03 |
+| L1-05 | Üretici, güvenlik fonksiyonlarının siber saldırıya karşı nasıl korunduğunu yazılı olarak beyan etmelidir. | Beyan belgesi | Z | R-04 |
+
+### 5.2 Varlık envanteri, ağ mimarisi, zone-conduit (Lab 2)
+
+| ID | Gereksinim | Doğrulama | Öncelik | Risk |
+|---|---|---|---|---|
+| L2-01 | Üretici, makinedeki tüm ağa bağlanabilir bileşenlerin (kontrolcü, HMI, sürücüler, modüller) envanterini marka, model ve sürüm bilgisiyle teslim etmelidir. | Envanter belgesi, SAT'ta karşılaştırma | Z | R-06 |
+| L2-02 | Üretici, makinenin kullandığı tüm ağ portlarını, protokollerini ve haberleşme yönlerini listelemelidir. | Haberleşme matrisi, SAT'ta port taraması karşılaştırması | Z | R-01, R-05 |
+| L2-03 | Makine, işletmenin kendi ağında ayrı bir bölge (zone) olarak konumlandırılabilmeli ve güvenlik duvarı ile ayrılabilmelidir. | Mimari belgesi, SAT'ta segmentasyon testi | Z | R-05 |
+| L2-04 | Makine, normal çalışma için internet erişimi gerektirmemelidir. | Haberleşme matrisi, SAT'ta internetsiz çalışma denemesi | Z | R-01 |
+| L2-05 | Kullanılmayan servisler, portlar ve arayüzler kapalı teslim edilmelidir. | SAT'ta port taraması | Z | R-02, R-06 |
+| L2-06 | USB ve harici medya girişleri için kontrol seçeneği (devre dışı bırakma veya kısıtlama) sunulmalıdır. | Konfigürasyon belgesi, SAT denemesi | Ö | R-02 |
+| L2-07 | Üretici, önerilen zone-conduit yapısını (hangi bileşen hangi bölgede, hangi bağlantı geçebilir) belgelemelidir. | Mimari belgesi | Ö | R-05 |
+
+### 5.3 Siber risk değerlendirmesi (Lab 3)
+
+| ID | Gereksinim | Doğrulama | Öncelik | Risk |
+|---|---|---|---|---|
+| L3-01 | Üretici, ürünün tasarım aşamasında siber riskleri değerlendirmiş olmalı ve özetini paylaşmalıdır. | Risk değerlendirme özeti | Z | Tümü |
+| L3-02 | Risk değerlendirmesi, siber olayın güvenlik fonksiyonlarına etkisini ayrıca ele almalıdır. | Risk özeti, Lab 1 ile eşleşme | Z | R-04 |
+| L3-03 | Makinede donanım veya yazılım opsiyonu değiştiğinde (ör. yeni eksen, istif sistemi) risk değerlendirmesi güncellenmelidir. | Değişiklik kaydı | Ö | R-03 |
+| L3-04 | Kalan riskler yazılı olarak bildirilmelidir. | Kalan risk listesi | Z | Tümü |
+
+### 5.4 Uzaktan erişim ve kullanıcı/rol yönetimi (Lab 4)
+
+| ID | Gereksinim | Doğrulama | Öncelik | Risk |
+|---|---|---|---|---|
+| L4-01 | Uzaktan erişim varsayılan olarak kapalı olmalı, işletme onayı olmadan başlatılamamalıdır. | SAT denemesi | Z | R-01 |
+| L4-02 | Uzaktan erişim yalnızca işletmenin belirlediği geçit (jump host veya eşdeğeri) üzerinden ve çok faktörlü doğrulama (MFA) ile yapılmalıdır. | Prosedür belgesi, SAT denemesi | Z | R-01 |
+| L4-03 | Uzaktan oturumlar süreli olmalı, kullanıcı ve yapılan işlemler kaydedilmelidir. | Log örneği, SAT denemesi | Z | R-01 |
+| L4-04 | Kalıcı açık uzaktan erişim, doğrudan internetten kontrolcüye erişim ve paylaşılan servis hesabı bulunmamalıdır. | Beyan, SAT port ve hesap kontrolü | Z | R-01, R-07 |
+| L4-05 | Makine, rol bazlı yetkilendirmeyi desteklemelidir (en az: operatör, bakım, mühendis, yönetici). | Rol matrisi, yetki testi | Z | R-03 |
+| L4-06 | Varsayılan parolalar teslimde değiştirilmiş veya ilk kurulumda değiştirmeye zorlanmalı, her cihaz için benzersiz olmalıdır. | SAT hesap kontrolü | Z | R-07 |
+| L4-07 | Kullanıcı hesapları kişiye özel olmalı, hesap silme ve devre dışı bırakma desteklenmelidir. | SAT denemesi | Z | R-07 |
+| L4-08 | Servis sağlayıcı, uzaktan erişim prosedürüne ve IEC 62443-2-4 yaklaşımına uyum beyanı vermelidir. | Beyan belgesi | Ö | R-01 |
+
+### 5.5 Yazılım, SBOM, zafiyet ve yama yönetimi (Lab 5)
+
+| ID | Gereksinim | Doğrulama | Öncelik | Risk |
+|---|---|---|---|---|
+| L5-01 | Üretici, tüm yazılım ve firmware bileşenlerinin sürüm listesini teslim etmelidir. | Sürüm listesi, SAT karşılaştırması | Z | R-06 |
+| L5-02 | Üretici, makine yazılımı için makine tarafından okunabilir SBOM (CycloneDX veya SPDX) sağlamalıdır. | SBOM dosyası, biçim kontrolü | Z | R-06 |
+| L5-03 | Üretici, ürünündeki bileşenlerde bilinen zafiyetleri (NVD, CISA KEV) düzenli takip etmeli ve etkilenme durumunu işletmeye bildirmelidir. | Süreç belgesi, örnek bildirim | Z | R-06 |
+| L5-04 | KEV kataloğunda yer alan ve üründeki bileşeni etkileyen zafiyetler için üretici, belirlenen süre içinde değerlendirme ve çözüm veya önlem planı sunmalıdır (süreler Bölüm 6). | Süreç belgesi, kayıt | Z | R-06 |
+| L5-05 | Üretici, yama ve güncellemeleri imzalı veya bütünlüğü doğrulanabilir (hash) biçimde dağıtmalıdır. | Güncelleme paketi kontrolü | Z | R-06 |
+| L5-06 | Her güncelleme için sürüm notu, etkilenen bileşenler, test sonuçları ve geri dönüş yöntemi paylaşılmalıdır. | Sürüm notu | Z | R-06 |
+| L5-07 | Üretici, zafiyet bildirimi için iletişim noktası ve koordineli açıklama süreci yayımlamalıdır. | Web sayfası veya belge | Ö | R-06 |
+| L5-08 | Üretici, ürün destek süresini (güvenlik yamaları dahil) beyan etmeli, destek sonu öncesinde işletmeyi bilgilendirmelidir. | Beyan belgesi | Z | R-06 |
+| L5-09 | Güvenlik açısından kritik olmayan yazılım güncellemeleri, yalnızca işletme onayıyla uygulanmalıdır. Otomatik güncelleme üretim sırasında çalışmamalıdır. | Konfigürasyon belgesi, denemesi | Z | R-03 |
+
+### 5.6 Yedekleme, olay müdahale, değişiklik yönetimi (Lab 6)
+
+| ID | Gereksinim | Doğrulama | Öncelik | Risk |
+|---|---|---|---|---|
+| L6-01 | Makine, program, parametre ve konfigürasyonun yedeklenmesini ve yedekten geri yüklenmesini desteklemelidir. | Yedek alma ve geri yükleme denemesi | Z | R-05, R-08 |
+| L6-02 | Üretici, yedek alma ve geri yükleme prosedürünü yazılı olarak teslim etmelidir. | Prosedür belgesi | Z | R-08 |
+| L6-03 | Güvenlik parametreleri de yedeğe dahil edilmeli, geri yükleme sonrası güvenlik fonksiyonu doğrulaması yapılabilmelidir. | Geri yükleme denemesi | Z | R-04 |
+| L6-04 | Makine, güvenlik açısından önemli olayları (başarısız giriş, parametre değişikliği, yazılım yükleme, uzaktan oturum) kayıt altına almalı ve loglar dışarı aktarılabilmelidir. | Log örneği, SAT denemesi | Z | R-01, R-03 |
+| L6-05 | Üretici, siber olay durumunda işletmeye destek verecek iletişim noktasını ve yanıt süresini beyan etmelidir. | Beyan belgesi | Z | R-05 |
+| L6-06 | Üretici, olay müdahale sırasında uygulanacak güvenli ayırma (ağdan ayırma) ve güvenli kurtarma adımlarını belgelemelidir. | Prosedür belgesi | Ö | R-05 |
+| L6-07 | Üretici, makine konfigürasyonunu değiştiren (parametre, yazılım, ağ) işlemlerde kayıt tutulmasını ve geri dönüş yöntemini desteklemelidir. | Log ve geri dönüş denemesi | Z | R-03 |
+
+### 5.7 Doğrulama ve belgelendirme (Lab 7)
+
+| ID | Gereksinim | Doğrulama | Öncelik | Risk |
+|---|---|---|---|---|
+| L7-01 | Üretici, bu şartnamedeki her gereksinim için uygunluk beyanını (Bölüm 9) doldurup kanıtlarıyla teslim etmelidir. | Beyan formu | Z | Tümü |
+| L7-02 | Gereksinimlerin doğrulaması FAT ve SAT'ta yapılmalı, sonuçlar kayıt altına alınmalıdır (Bölüm 8). | FAT/SAT raporu | Z | Tümü |
+| L7-03 | Üretici, güvenlikle ilgili belgeleri (envanter, SBOM, prosedürler) işletmenin okuyabileceği dilde sunmalıdır. | Belge kontrolü | Ö | Tümü |
+| L7-04 | Sonradan yapılan değişikliklerde (yazılım, donanım opsiyonu) ilgili gereksinimler yeniden doğrulanmalıdır. | Değişiklik raporu | Z | R-03 |
+
+## 6. Önerilen parametreler
+
+Aşağıdaki değerler önerilendir, taraflarca kesinleştirilir.
+
+| Parametre | Önerilen değer | İlgili gereksinim |
+|---|---|---|
+| KEV'de yer alan zafiyet için üreticinin ilk değerlendirme yanıtı | 7 gün | L5-04 |
+| KEV'de yer alan zafiyet için çözüm veya önlem planı | 30 gün | L5-04 |
+| Diğer yüksek ciddiyetli zafiyetler için çözüm veya önlem planı | 90 gün | L5-03 |
+| Uzaktan oturum kayıtlarının saklanması | En az 12 ay | L4-03 |
+| Yedekten geri yükleme denemesi | Yılda en az 1 kez | L6-01 |
+| Güvenlik fonksiyonu periyodik test | Üretici talimatına göre | L1-01 |
+| Ürün destek süresi (güvenlik yamaları) | Üretici beyan eder, taraflarca netleştirilir | L5-08 |
+
+## 7. Üreticiden teslim edilecek belgeler
+
+1. Bileşen ve yazılım/firmware envanteri (marka, model, sürüm)
+2. SBOM (CycloneDX veya SPDX)
+3. Haberleşme matrisi (port, protokol, yön)
+4. Mimari belgesi ve önerilen zone-conduit yapısı
+5. Güvenlik fonksiyonlarının siber korunma beyanı
+6. Risk değerlendirme özeti ve kalan risk listesi
+7. Uzaktan erişim prosedürü ve rol matrisi
+8. Yedekleme, geri yükleme ve olay müdahale prosedürü
+9. Yama, zafiyet takibi ve destek süresi beyanı
+10. Uygunluk beyan formu (Bölüm 9)
+
+## 8. Doğrulama planı (FAT / SAT)
+
+| Aşama | Yapılacaklar | İlgili gereksinimler |
+|---|---|---|
+| Belge incelemesi | Teslim listesindeki belgelerin eksiksizliği ve tutarlılığı | L1-05, L2-01, L2-02, L2-07, L3-01, L5-01, L5-02 |
+| FAT (fabrika) | Haberleşme kesme testi, güvenlik fonksiyonu bağımsızlık denemesi, yetki ve parola kontrolü, yedek/geri yükleme denemesi, log kontrolü | L1-01..L1-04, L4-05..L4-07, L6-01..L6-04 |
+| SAT (saha) | Port taraması ve haberleşme matrisi karşılaştırması, segmentasyon ve internetsiz çalışma denemesi, uzaktan erişim denemesi (onaysız ve MFA'sız giriş reddi), sürüm karşılaştırması | L2-01..L2-05, L4-01..L4-04, L5-01 |
+| Süreç doğrulaması | Zafiyet takibi ve yama sürecinin örnek kayıtla gösterilmesi | L5-03..L5-06 |
+
+Her test için sonuç (Geçti / Kaldı / Uygulanamadı) ve gerekçe kayda alınır. Kaldı sonuçları için düzeltme planı yapılır.
+
+## 9. Üretici uygunluk beyan formu
+
+| ID | Uygunluk (Var / Kısmen / Yok) | Açıklama ve kanıt referansı |
+|---|---|---|
+| L1-01 | | |
+| L1-02 | | |
+| L1-03 | | |
+| L1-04 | | |
+| L1-05 | | |
+| L2-01 | | |
+| L2-02 | | |
+| L2-03 | | |
+| L2-04 | | |
+| L2-05 | | |
+| L2-06 | | |
+| L2-07 | | |
+| L3-01 | | |
+| L3-02 | | |
+| L3-03 | | |
+| L3-04 | | |
+| L4-01 | | |
+| L4-02 | | |
+| L4-03 | | |
+| L4-04 | | |
+| L4-05 | | |
+| L4-06 | | |
+| L4-07 | | |
+| L4-08 | | |
+| L5-01 | | |
+| L5-02 | | |
+| L5-03 | | |
+| L5-04 | | |
+| L5-05 | | |
+| L5-06 | | |
+| L5-07 | | |
+| L5-08 | | |
+| L5-09 | | |
+| L6-01 | | |
+| L6-02 | | |
+| L6-03 | | |
+| L6-04 | | |
+| L6-05 | | |
+| L6-06 | | |
+| L6-07 | | |
+| L7-01 | | |
+| L7-02 | | |
+| L7-03 | | |
+| L7-04 | | |
+
+## 10. İstisna ve uyumsuzluk yönetimi
+
+- Bir gereksinim karşılanamıyorsa üretici gerekçesini, **telafi edici önlemi** ve kalan riski yazılı olarak bildirir.
+- İstisna, işletmenin yazılı onayıyla geçerli olur ve risk kaydına (Lab 3) işlenir.
+- Zorunlu (Z) gereksinimde istisna verilmesi, ilgili güvenlik fonksiyonu için ek doğrulama gerektirir.
+
+## 11. Sürüm geçmişi
+
+| Sürüm | Açıklama |
+|---|---|
+| 0.1 | İlk öneri taslağı, herkese açık bilgilere dayalı kör analiz |
+````
+
